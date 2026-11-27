@@ -133,6 +133,19 @@ else
     echo "    Codex CLI installed successfully"
 fi
 
+# Install Antigravity CLI
+echo ""
+echo "==> Checking Antigravity CLI installation..."
+if command -v agy &> /dev/null; then
+    echo "    Antigravity CLI already installed: $(agy --version 2>/dev/null || echo 'version unknown')"
+else
+    if ! npm install -g @google/antigravity-cli; then
+        echo "    Installing Antigravity CLI via Google's native installer..."
+        (set -o pipefail; curl -fsSL https://antigravity.google/cli/install.sh | bash)
+    fi
+    echo "    Antigravity CLI installed successfully"
+fi
+
 # Install Herdr (terminal workspace manager for AI coding agents)
 echo ""
 echo "==> Checking Herdr installation..."
