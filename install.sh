@@ -139,10 +139,8 @@ echo "==> Checking Antigravity CLI installation..."
 if command -v agy &> /dev/null; then
     echo "    Antigravity CLI already installed: $(agy --version 2>/dev/null || echo 'version unknown')"
 else
-    if ! npm install -g @google/antigravity-cli; then
-        echo "    Installing Antigravity CLI via Google's native installer..."
-        (set -o pipefail; curl -fsSL https://antigravity.google/cli/install.sh | bash)
-    fi
+    echo "    Installing Antigravity CLI via Google's native installer..."
+    (set -o pipefail; curl -fsSL https://antigravity.google/cli/install.sh | bash)
     echo "    Antigravity CLI installed successfully"
 fi
 
@@ -177,3 +175,9 @@ echo ""
 echo "Next steps:"
 echo "  Run 'claude' to authenticate (required once per Codespace)"
 echo "  Run 'codex' to authenticate (required once per Codespace)"
+echo "  Run 'agy' to start Antigravity CLI and sign in"
+echo ""
+echo "Aliases that skip approval prompts:"
+echo "  cl  Claude Code"
+echo "  cx  Codex CLI"
+echo "  ag  Antigravity CLI"
